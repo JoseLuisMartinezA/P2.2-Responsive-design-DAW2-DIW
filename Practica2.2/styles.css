@@ -1,0 +1,154 @@
+/* ==============================
+   Estilos base (Mobile First)
+============================== */
+@font-face {
+    font-family: 'Titulo3';
+    src: url('fonts/fontTitulo3.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: gainsboro;
+  font-family: sans-serif;
+}
+
+.contenedor-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  padding: 10px;
+}
+
+.bloque {
+  background-color: white;
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Imágenes */
+.bloque-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter 0.4s ease;
+}
+
+.bloque-img img:hover {
+  filter: grayscale(100%);
+  cursor: pointer;
+}
+
+/* Textos */
+.bloque-texto {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  background-color: white;
+  padding: 15px;
+}
+
+.bloque-texto p {
+  margin: 5px 0;
+}
+
+.bloque-texto .autor {
+  font-style: italic;
+  color: #333;
+  font-size: 0.9rem;
+}
+
+.titulo-personalizado {
+    font-family: 'Titulo3', cursive;
+    font-size: 3em; 
+    text-align: center;
+    line-height: 1;
+    margin: 0;
+}
+
+/* ==============================
+   TABLET (mínimo 768px)
+============================== */
+@media (min-width: 768px) {
+  .contenedor-grid {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(6, 1fr);
+  }
+
+    .img-arboles { grid-column: 1 / span 1; grid-row: 1 / span 2; } /* Col 1, Filas 1-2 */
+    .img-girasoles { grid-column: 2 / span 1; grid-row: 1 / span 1; } /* Col 2, Fila 1 */
+    .texto-sup-der { grid-column: 3 / span 1; grid-row: 1 / span 1; } /* Col 3, Fila 1 */
+    .texto-inf-der { grid-column: 3 / span 1; grid-row: 2 / span 1; } /* Col 5, Fila 4 */
+    .img-puente { grid-column: 1 / span 1; grid-row: 3 / span 2; } /* Col 4, Filas 1-2 */
+    .img-olas { grid-column: 2 / span 1; grid-row: 2 / span 1; } /* Col 5, Filas 1-2 */
+
+    /* Fila 2 */
+    .texto-med-izq { grid-column: 3 / span 1; grid-row: 5 / span 1; } /* Col 2, Fila 2 */
+    .img-acantilado { grid-column: 2 / span 1; grid-row: 3/ span 1; } /* Col 3, Fila 2 */
+    .img-aves { grid-column: 2 / span 1; grid-row: 4 / span 1; } /* Col 5, Fila 3 */
+
+    /* Fila 3 */
+    .img-globo { grid-column: 3 / span 1; grid-row: 3 / span 2; } /* Col 1-2, Filas 3-4 */
+    .texto-buena-suerte { grid-column: 1 / span 2; grid-row: 5 / span 1; } /* Col 3-4, Fila 3 */
+
+    /* Fila 4 */
+    .img-persona { grid-column: 1 / span 2; grid-row: 6 / span 1; } /* Col 3, Fila 4 */
+    .img-sombrero { grid-column: 3 / span 1; grid-row: 6 / span 1; } /* Col 4, Fila 4 */
+
+    /* Estilos específicos sin fondo/borde para "Buena Suerte" */
+    .texto-buena-suerte {
+        background-color: transparent;
+        border: none;
+        box-shadow: none;
+        align-items: center;
+        padding: 0;
+    }
+}
+
+/* ==============================
+   DESKTOP (mínimo 1024px)
+   Estructura igual que la imagen proporcionada
+============================== */
+@media (min-width: 1024px) {
+  .contenedor-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 10px;
+    height: 100vh;
+  }
+
+  /* Fila 1 */
+
+.img-arboles { grid-column: 1 / span 1; grid-row: 1 / span 2; } /* Col 1, Filas 1-2 */
+.img-girasoles { grid-column: 2 / span 1; grid-row: 1 / span 1; } /* Col 2, Fila 1 */
+.texto-sup-der { grid-column: 3 / span 1; grid-row: 1 / span 1; } /* Col 3, Fila 1 */
+.img-puente { grid-column: 4 / span 1; grid-row: 1 / span 2; } /* Col 4, Filas 1-2 */
+.img-olas { grid-column: 5 / span 1; grid-row: 1 / span 1; } /* Col 5, Filas 1-2 */
+
+/* Fila 2 */
+.texto-med-izq { grid-column: 2 / span 1; grid-row: 2 / span 1; } /* Col 2, Fila 2 */
+.img-acantilado { grid-column: 3 / span 1; grid-row: 2 / span 1; } /* Col 3, Fila 2 */
+.img-aves { grid-column: 5 / span 1; grid-row: 2 / span 1; } /* Col 5, Fila 3 */
+
+/* Fila 3 */
+.img-globo { grid-column: 1 / span 2; grid-row: 3 / span 2; } /* Col 1-2, Filas 3-4 */
+.texto-buena-suerte { grid-column: 3 / span 2; grid-row: 3 / span 1; } /* Col 3-4, Fila 3 */
+.texto-inf-der { grid-column: 5 / span 1; grid-row: 3 / span 1; } /* Col 5, Fila 4 */
+
+/* Fila 4 */
+.img-persona { grid-column: 3 / span 2; grid-row: 4 / span 1; } /* Col 3, Fila 4 */
+.img-sombrero { grid-column: 5 / span 1; grid-row: 4 / span 1; } /* Col 4, Fila 4 */
+
+/* Estilos específicos sin fondo/borde para "Buena Suerte" */
+.texto-buena-suerte {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    align-items: center;
+    padding: 0;
+}
+}
